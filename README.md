@@ -3,13 +3,6 @@
 A private Android browser. No ads, no trackers, no popups, no account, no analytics.
 Built the same way as NerdyReader: a small Java shell + a local web app, built into an APK by GitHub Actions.
 
-## Get the APK (same as NerdyReader)
-1. Make a new GitHub repo called `NerdyBrowser`.
-2. Upload `build-apk.yml` into `.github/workflows/` (path: `.github/workflows/build-apk.yml`).
-3. Upload `NerdyBrowser-source.zip` and your photo `raghu.jpg` to the repo root.
-4. Open the Actions tab and wait for the green tick. Download `NerdyBrowser.apk` from Releases (tag `latest`).
-5. Install it. Every new build installs over the old one (same signing key, kept in `keystore/`).
-
 ## New in v3.9
 - **Data & downloads insights** (Downloads > Insights, or Insights > Data & downloads). Shows how much data the browser used (browsing vs downloads), how many files you downloaded today / this week / this month, a chart by hour, day or month, a split by type (videos, audio, images, documents, archives, apps), where files came from, and the full list with sort (newest, oldest, largest, smallest, name, type), type filter and search. The record is permanent: clearing the Downloads list does not remove it. You can delete one entry, the file history, the data numbers, or everything. Settings > Downloads > Count data and downloads switches it off. Data use comes from Android's per-app counter; files downloaded by Android's own download manager are counted by size when they finish.
 - **Stream mode** for movie, series and documentary sites. On pages with a video player (or sites you switch on from the shield panel), pop-ups are swallowed so the site thinks they opened and carries on, invisible click-catcher layers over the player are removed, and "turn off your ad blocker" walls are taken down. Ad networks stay blocked. On sites you switch on, Strict and Ultra blocking relax to Standard so the player is not broken. Settings > Shield > Stream mode.
