@@ -230,3 +230,23 @@ Limits of the media downloader (honest list): DRM-protected streams (Netflix, Ho
 - GIFT Nifty, the current-month Nifty future and India VIX are pinned at the top of the India table.
 - Market data: breadth bar (up/down, best, weakest), Table / Tiles (heatmap) switch.
 - Start page: news (Discover) now sits above Market Pulse.
+
+## v3.21 (1.0.31)
+- The mascot is the owl again (a bat was tried and dropped): splash, address bar, start page, app icon and widget are back as in 1.0.29.
+- Market Pulse: Table / Tiles / Cycles switch, "updated 40s ago" freshness chip, region sections in the All tab. Cycles = relative-rotation chart of all global indices against a benchmark you pick, with Play, window, tail, a date slider and an immersive landscape full screen.
+- Start page: today card spacing back to the compact layout (a new style name clashed with the time-left rows).
+- Streaming sites: sites with a video player get stream mode automatically under Strict/Ultra shield (one reload); invisible-layer removal no longer touches real buttons or server links.
+- Private tab / charts that fill only part of the screen: the page's window size is checked after load and the view is re-fitted if it disagrees.
+
+## v3.22 (1.0.32)
+- New bat mascot, redrawn from scratch (big ears, spread scalloped wings, friendly eyes, little fangs): splash, address-bar nest, start page, app icon and home-screen widget. Same behaviours: glances at the box, covers its eyes with its wings while you type, peeks, flutters when tapped, hide and seek, roams along the bar. Source: tools/bat_gen.py, css/bat.css.
+- Rotate decides the layout: with Desktop mode ON for a site, portrait opens it as mobile and landscape switches it to desktop (and back). Sites with Desktop mode off never change. Toggle: Settings, "Rotate decides the layout".
+- Desktop mode is now OFF by default for every site (existing installs are reset once); you choose per site.
+- Cycles: drawn like the dashboard (smooth curved tails, fractional playhead), speed from very slow to fast (0.1x to 4x plus a slider), date slider, rewind, tail length steps.
+
+## v3.23 (1.0.33)
+- Auto-rotate fixed: the app now follows the phone's sensor in all four directions (even if the system rotation lock is on). Settings, "Screen rotation" cycles Auto, Landscape, Portrait, System (obeys the phone's own lock).
+- Video tools are now a slim dock inside the bar instead of a big sheet, so the video is never covered: speed stepper, -10 / play / +10, loop A and B, a seek bar, and a tap on the speed opens extras (all speeds, 1 min jumps, frame step, fill, mirror, restart, PiP). On YouTube it also has a Quality row (Auto, 1080p, 720p, ...).
+- Cycles: new windows 1D, 2D, 3D, 5D, 1W, 2W, 1M, 3M, 6M, YTD, 1Y. 1D to 3D use a rolling version (each day's trend is the move over the last N sessions, momentum is the change since the day before).
+- YouTube smart download (YouTube pages only, every other site keeps the normal download options): Menu, "YouTube download" (or the dock extras). One-tap presets (Best MP4, 720p, 480p, MP3, M4A) and custom quality / format, audio bitrate, subtitles, cover and tags, chapters, skip sponsors, cut a part (prefilled from the dock's A and B), optional use of your YouTube sign-in. Runs yt-dlp + ffmpeg inside the app (youtubedl-android), shows in Downloads with progress. arm64 phones only; the APK grows a lot.
+- All 29 India indexes you listed are in the list (15 come from NSE directly); GIFT Nifty, the Nifty future and India VIX stay pinned on top, separate from the rest.
