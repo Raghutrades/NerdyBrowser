@@ -32,7 +32,9 @@ jobs:
             echo "Using $Z"
             rm -rf _unz && mkdir -p _unz
             unzip -q -o "$Z" -d _unz
-            ROOT=$(dirname "$(find _unz -name settings.gradle | head -1)")
+            SG=$(find _unz -name settings.gradle | head -1)
+            [ -n "$SG" ] || { echo "settings.gradle not found inside $Z"; exit 1; }
+            ROOT=$(dirname "$SG")
           elif [ -f settings.gradle ]; then
             ROOT=.
           else
