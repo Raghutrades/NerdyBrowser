@@ -1,0 +1,15 @@
+name: Cleanup old zips
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rm NerdyBrowser-source-v4.*.zip NerdyBrowser-source-v5_[0-7].zip
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git commit -m "Remove old source zips"
+          git push
